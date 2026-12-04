@@ -16,6 +16,8 @@ does not buy accuracy on the large label spaces, and no method beats pc consiste
 | `sanity.py` | cached predictions reproduced (fp16 ties only); CSLS(β = 0) == zero-shot → `logs/sanity.log` |
 | `experiment.py` | `tune` (ImageNet-C seed 0), `zero-shot` (6 datasets × seeds 0–4), `ramen` (seed 0) → `tables/` |
 | `posthoc.py` | POST-HOC: pc λ = 1, 2 reference; hub score vs class frequency; hubness profile table |
+| `01_hubness.ipynb` | results notebook, built from `tables/` and `logs/sanity.log` only |
+| `report.py`, `make_notebook.py` | notebook tables/figures; writes the notebook (then `jupyter nbconvert --execute --inplace`) |
 | `tables/`, `logs/`, `results/` | outputs; cached text embeddings |
 
 Everything is offline from cached features (CPU/GPU for the similarity products only). No label is used by any method.

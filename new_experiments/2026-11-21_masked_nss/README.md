@@ -13,6 +13,8 @@ Follow-up to `../2026-11-20_nss_t3_stack/` (+0.25 ± 0.05 from the NIQE vector o
 | `test_masked_iqa.py` | checks: all-ones mask == `iqa.NIQE.features` (max diff 0); controls keep equal pixel counts |
 | `extract.py` | masked NIQE vector for all 75,000 ImageNetC5K images × 9 variants → `results/ImageNetC5K_masked_niqe.npz` |
 | `screen.py` | S1/S2 nearest-neighbour profile, S3 exact queue replay, the screen rule → `tables/screen_*.csv` |
+| `01_masked_nss.ipynb` | results notebook, built from `tables/`, `results/`, `logs/` only (adds one descriptive check: masked vs full vector correlation) |
+| `report.py`, `make_notebook.py` | notebook tables/figures; writes the notebook (then `jupyter nbconvert --execute --inplace`) |
 | `logs/` | `extract.log`, `screen.log` |
 
 Stage 2 (RamenNSS with a masked vector + T3, seeds 0–4) was specified but is not built: nothing passed the screen.

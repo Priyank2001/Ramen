@@ -23,8 +23,11 @@ class BySampleLayerNorm(nn.Module):
         self.register_buffer('bias', layernorm_module.bias.data)
 
         # Weight and bias by sample ...
-        self.weight_by_sample = nn.Parameter(self.weight.expand(max_batch_size, -1).contiguous())
-        self.bias_by_sample = nn.Parameter(self.bias.expand(max_batch_size, -1).contiguous())
+        # clone, not .contiguous(): with max_batch_size == 1 the expanded view is already contiguous, so .contiguous()
+        # returned the pretrained buffer's own storage and every optimizer step overwrote the pretrained weights
+        # (fixed 2026-11-27; identical values and layout for max_batch_size >= 2)
+        self.weight_by_sample = nn.Parameter(self.weight.expand(max_batch_size, -1).clone(memory_format=torch.contiguous_format))
+        self.bias_by_sample = nn.Parameter(self.bias.expand(max_batch_size, -1).clone(memory_format=torch.contiguous_format))
         self.recent_B = None
 
         # skip affine transform, use our implementation instead
@@ -82,8 +85,11 @@ class BySampleBatchNorm(nn.Module):
         self.register_buffer('bias', batchnorm_module.bias.data)
 
         # Weight and bias by sample ...
-        self.weight_by_sample = nn.Parameter(self.weight.expand(max_batch_size, -1).contiguous())
-        self.bias_by_sample = nn.Parameter(self.bias.expand(max_batch_size, -1).contiguous())
+        # clone, not .contiguous(): with max_batch_size == 1 the expanded view is already contiguous, so .contiguous()
+        # returned the pretrained buffer's own storage and every optimizer step overwrote the pretrained weights
+        # (fixed 2026-11-27; identical values and layout for max_batch_size >= 2)
+        self.weight_by_sample = nn.Parameter(self.weight.expand(max_batch_size, -1).clone(memory_format=torch.contiguous_format))
+        self.bias_by_sample = nn.Parameter(self.bias.expand(max_batch_size, -1).clone(memory_format=torch.contiguous_format))
         self.recent_B = None
 
         # skip affine transform, use our implementation instead

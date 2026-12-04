@@ -21,6 +21,8 @@ the page of its true label instead of CLIP's guess. That is purer, yet accuracy 
 | `analysis_e2.py` | E2 tables and the pre-registered verdicts → `tables/` |
 | `after_runs.sh` | waits for the 12 E2 result files, then runs `analysis_e2.py` |
 | `PREREGISTRATION.md` | E2 predictions, written before any E2 run (E1's are in its docstring) |
+| `01_filing_mechanism.ipynb` | results notebook (E1, E2, E3), built from `tables/`, `results/`, `logs/` only |
+| `report.py`, `make_notebook.py` | notebook tables/figures; writes the notebook (then `jupyter nbconvert --execute --inplace`) |
 | `results/`, `tables/`, `logs/` | outputs |
 
 ## E1 result (DomainNet seed 0, 6,000 sampled queries, 2,686 zero-shot wrong)

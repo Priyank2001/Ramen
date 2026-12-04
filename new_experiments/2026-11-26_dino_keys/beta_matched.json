@@ -1,0 +1,7 @@
+{
+ "beta_matched": 3.6439902816191245,
+ "clip_median_dist": 0.9771459698677063,
+ "dino_median_dist": 1.3407636880874634,
+ "base_beta": 5.0,
+ "source": "smoke dk_off / dk_dino, 200 per domain, seed 0"
+}
