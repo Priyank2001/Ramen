@@ -1,0 +1,101 @@
+"""
+Generate the executed-ready Jupyter notebook for 2026-12-07_class_mean_push following
+.claude/skills/ramen-experiment/references/notebook.md.
+
+    python make_notebook.py ImageNetC5K
+    python make_notebook.py CIFAR100C
+    python make_notebook.py EuroSAT
+    python make_notebook.py DomainNet
+
+v2 datasets (run name cm_push_sweep_v2: hard top-m arms + per-entry log) get Sections 4b/4c/5b and the
+dataset-specific interpretation from notebook_text.py; v1 datasets (EuroSAT) keep the original layout.
+"""
+import json
+import sys
+
+from cm_configs import DATASETS, RUN_NAME
+from notebook_text import INTERPRETATION, TITLES
+
+SPECS = {
+    'ImageNetC5K': dict(nb='01_class_mean_push_imagenetc.ipynb', classes=1000, desc='75,000 images (15 corruptions x 5,000, sev 5)'),
+    'CIFAR100C': dict(nb='02_class_mean_push_cifar100c.ipynb', classes=100, desc='150,000 images (15 corruptions x 10,000, sev 5)'),
+    'EuroSAT': dict(nb='03_class_mean_push_eurosat.ipynb', classes=10, desc='27,000 images (1 domain)'),
+    'DomainNet': dict(nb='04_class_mean_push_domainnet.ipynb', classes=345, desc='596,006 images (6 domains)'),
+    'CIFAR10C': dict(nb='05_class_mean_push_cifar10c.ipynb', classes=10, desc='150,000 images (15 corruptions x 10,000, sev 5)'),
+}
+
+
+def md(text):
+    return {'cell_type': 'markdown', 'metadata': {}, 'source': text.splitlines(keepends=True)}
+
+
+def code(text):
+    return {'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': text.splitlines(keepends=True)}
+
+
+def build(dataset, seed=0):
+    d = DATASETS[dataset]
+    sp = SPECS[dataset]
+    floor = d['floor']
+    run_name = d.get('run_name', RUN_NAME)
+    v2 = run_name == RUN_NAME
+    v2_rows = """
+| `cm_top1` | Hard queue choice: weight 1 on the top centered class-mean queue (known dead-end family; diagnostic) | No |
+| `cm_top5` | Uniform weight over the top-5 class-mean queues (diagnostic) | No |
+| `zs_top1` | **Matched control** for `cm_top1`: weight 1 on the zero-shot argmax queue | No |""" if v2 else ''
+    v2_log = """
+
+**Per-entry log (v2, logging only).** Besides the arms, the run logs for each retrieved memory entry how much its stored
+gradient pushes the query toward the query's true class (ORACLE target), together with label-free features of the entry,
+so we can ask whether *any* feature identifies the helpful entries (Section 5b).
+
+**Note on v1.** An earlier v1 run hooked `model.classify` without a guard, so the ORACLE true-label class means of
+`oracle_cm_true` also absorbed adapted features. This notebook uses the fixed v2 run; label-free arms were never affected.""" if v2 else ''
+    files = '{.pkl,_cm.npz,_entries.npz}' if v2 else '{.pkl,_cm.npz}'
+
+    cells = [
+        # 0. Header
+        md(f"""# Can visual class means align Ramen's active-set push vector? ({dataset}, seed {seed})
+
+**Question.** Ramen weights all non-empty class queues equally ($1/|C_i|$), drowning out the true-class queue on 100–1,000 classes ($\\cos(\\hat g_i, g^{{CE}}_i) \\approx 0$ on zero-shot-wrong images). `RamenActive` (`prob`, $T=3$) weights queues by zero-shot text probabilities $\\operatorname{{softmax}}(s_i / 3)$, which still inherit CLIP's modality gap and corruption/sink bias. Can **causal visual class means** $\\mu_c$ computed from Ramen's own memory queues—used to weight class queues or downweight misfiled ("Trojan-horse") entries—align the push vector $\\hat g_i$ closer to the true-label cross-entropy gradient $g^{{CE}}_i$ and beat Ramen (and `zs_prob`) by more than the noise floor?
+
+**Hypothesis.** On {dataset}, at least one label-free class-mean arm raises domain-averaged accuracy above Ramen by more than the noise floor (**{floor:.2f} pts**) and beats both `zs_prob` ($T=3$) and the matched random-permutation control `ctrl_perm`, while increasing median ORACLE $\\cos(\\hat g_i, g^{{CE}}_i)$ on zero-shot-wrong images.
+
+**Why this test.** Single-pass multi-arm evaluation on Ramen's exact (unchanged) memory: because Ramen's cache depends only on frozen zero-shot features/gradients at $\\theta_0$, one GPU pass evaluates Ramen (`ramen`), `zs_prob` ($T=3$), 5 class-mean proposals, 1 matched random control (`ctrl_perm`), and 2 ORACLE upper bounds (`oracle_cm_true`, `oracle_true_q`) while logging per-image ORACLE $\\cos(\\hat g_i, g^{{CE}}_i)$.
+
+**Variants.**
+
+| Arm | What it changes | Uses true labels? |
+|---|---|---|
+| `ramen` | Baseline: $w_{{ic}} = 1/|C_i|$ (must match cached Ramen 100.00%) | No |
+| `zs_prob` | Prior best active-set selector: $w_{{ic}} = \\operatorname{{softmax}}(s_i / 3)_c$ | No |
+| `cm_global` | Centered global visual class means $\\mu_c$ from $\\mathcal M_c$ ($T=3$) | No |
+| `cm_local` | Centered query-local active-set class means $\\mu_c(z_i)$ ($T=3$) | No |
+| `cm_blend` | 50/50 blend of zero-shot text logits + centered global class means ($T=3$) | No |
+| `cm_trojan` | Equal queues; entry weight $\\times \\exp(5(z_j^\\top \\mu_c - 1))$ to suppress misfiled outliers | No |
+| `cm_blend_trojan` | `cm_blend` queue weights + `cm_trojan` entry purity | No |
+| `ctrl_perm` | **Matched control**: random per-image permutation of `cm_global` weights (same $N_{{\\text{{eff}}}}$) | No |
+| `oracle_cm_true` | **ORACLE**: centered global class means computed from TRUE-label-filed features | **Yes (ORACLE)** |
+| `oracle_true_q` | **ORACLE**: weight 1 on true-class queue $y_i$ only (if non-empty) | **Yes (ORACLE)** |{v2_rows}{v2_log}
+
+**Data.** {dataset}: {sp['desc']}, {sp['classes']} classes, model `{d['model']}`, config `cfg/{dataset}/Ramen.yaml`.
+**Seeds.** Seed {seed} screening run (seed sets shuffled mixed-stream order and `ctrl_perm` permutation RNG; NoAdapt is seed-independent). Seeds 1–4 only if a label-free arm clears the screen.
+**How the runs were produced.** `python run_class_mean.py {dataset} {seed}` -> `new_experiments/results/{dataset}_{d['model']}_mixed_nall_bs100_s{seed}_{run_name}{files}` (`new_experiments/results` -> `/home/liyana/priyank/results`).
+**What counts as a result.** Domain-averaged accuracy gain over Ramen > noise floor (**{floor:.2f} pts**) and above `zs_prob` and `ctrl_perm`.
+**How to read this notebook.** 0b Math -> 1 Setup -> 2 Data -> 3 Sanity check -> 4 Results{' (4b fixed vs broken relative to Ramen, 4c per domain)' if v2 else ''} -> 5 Mechanism{' (5b per-entry log)' if v2 else ''} -> 6 Interpretation -> 7 Glossary.\n**Accuracy convention.** `acc` / `vs_ramen` (points) are domain-averaged; image counts (`correct`, `vs_ramen_img`, fixed / broken) are pooled over the stream, so the two can differ in sign."""),
+
+        # 0b. Math
+        md(f"""## 0b. Method: mathematical formulation
+
+### Notation & Ramen baseline (shared `ramen.md` notation)
+Batch $t$ holds $x_1, \\dots, x_B$ ($B = 100$). $\\theta_0$ = affine weights and biases of every LayerNorm in the CLIP image encoder; $w_c$ = normalised text embedding of class $c \\in \\{{1,\\dots,C\\}}$.
+$$z_i = \\frac{{f_{{\\theta_0}}(x_i)}}{{\\lVert f_{{\\theta_0}}(x_i) \\rVert_2}}, \\qquad s_i = 100\\, z_i^\\top W, \\qquad p_i = \\operatorname{{softmax}}(s_i), \\qquad \\hat y_i = \\arg\\max_c p_{{ic}}, \\qquad H_i = -\\sum_c p_{{ic}}\\log p_{{ic}}, \\qquad g_i = \\nabla_\\theta H_i\\big|_{{\\theta_0}}$$
+1. **Write** (before retrieval): add $(z_i, g_i, H_i, \\pi_i)$ to $\\mathcal M_{{\\hat y_i}}$ (capacity $K$, FIFO via fp16 arrival index $\\pi_i$).
+2. **Retrieve**: for each non-empty queue $c \\in C_i$, $\\mathcal N_k^c(z_i)$ = $k$ nearest entries of $\\mathcal M_c$ by $d_{{ij}} = \\lVert z_i - z_j \\rVert_2$.
+3. **Aggregate (Ramen baseline)**:
+$$\\hat g_i^{{\\text{{Ramen}}}} = \\frac{{1}}{{|C_i|}} \\sum_{{c \\in C_i}} \\sum_{{j \\in \\mathcal N_k^c(z_i)}} e^{{-H_j}} e^{{-\\beta d_{{ij}}}} g_j$$
+4. **Update & Predict**: $\\theta_i = \\theta_0 - \\eta \\operatorname{{sign}}(\\hat g_i)$ ($\\eta = 0.01$), predict with $\\theta_i$, then reset $\\theta_i \\leftarrow \\theta_0$.
+
+### Variants (generalised active-set push)
+Filing and retrieval $\\mathcal N_k^c(z_i)$ are **identical to Ramen** for every arm. Each arm replaces only the queue weight $w_{{ic}}$ and/or entry-purity factor $u_{{ij}}$:
+$$\\hat g_i^{{(a)}} = \\sum_{{c \\in C_i}} w_{{ic}}^{{(a)}} \\sum_{{j \\in \\mathca

@@ -1,0 +1,251 @@
+
+#################### CIFAR10C  (150,000 images, 10 classes)
+broken 8,498 of 150,000 (5.7%) | fixed 25,381 of 150,000 (16.9%)
+
+-- domains
+           domain     n  zs_right  broken  fixed  break_rate_%  fixed_per_broken
+   gaussian_noise 10000      3866     827   3045        21.392             3.682
+    impulse_noise 10000      4275     880   2232        20.585             2.536
+       shot_noise 10000      4259     817   2872        19.183             3.515
+       glass_blur 10000      4391     523   2533        11.911             4.843
+ jpeg_compression 10000      5858     653   1542        11.147             2.361
+elastic_transform 10000      6197     562   1559         9.069             2.774
+         pixelate 10000      5188     461   1786         8.886             3.874
+              fog 10000      6885     586   1494         8.511             2.549
+     defocus_blur 10000      7261     593   1044         8.167             1.761
+         contrast 10000      6707     533   1808         7.947             3.392
+            frost 10000      7569     520    967         6.870             1.860
+             snow 10000      7378     456   1143         6.181             2.507
+        zoom_blur 10000      7169     429   1187         5.984             2.767
+      motion_blur 10000      6668     346   1433         5.189             4.142
+       brightness 10000      8362     312    736         3.731             2.359
+
+-- confidence
+ group     n  zs_conf_med  zs_margin_med  zs_conf_lt_0p5_pct  ramen_conf_med  ramen_class_was_zs_top2_pct  ramen_class_was_zs_top5_pct
+broken  8498        0.350          0.119              76.630           0.564                       44.305                       83.384
+ fixed 25381        0.314          0.089              83.125           0.778                       45.696                       81.526
+stable 83535        0.825          0.729              20.117           0.985                      100.000                      100.000
+
+-- sources
+     class  broken  fixed  zs_right  break_rate_%
+      bird    2034   1225     10480        19.408
+      frog    1857   1675      8293        22.392
+       cat    1211   2402      7841        15.444
+       dog     938   2252      8707        10.773
+automobile     887   2027     11011         8.056
+  airplane     613   1849      9925         6.176
+      ship     362   2165     10316         3.509
+     horse     286   2140     10674         2.679
+
+-- pairs
+      true -> ramen  broken  fixed (zs said that, ramen fixed)
+       frog -> deer     847                                106
+automobile -> truck     846                                206
+       bird -> deer     777                                 74
+         cat -> dog     415                                953
+         dog -> cat     372                                751
+        cat -> deer     352                                144
+      bird -> horse     313                                 47
+        frog -> cat     280                                284
+        bird -> dog     264                                153
+       frog -> bird     261                                886
+
+-- destinations
+     class  broken_into  ramen_overpredict_x
+      deer         2437                 1.28
+     truck         1210                 1.10
+     horse          936                 1.15
+       dog          908                 0.99
+       cat          854                 0.93
+      bird          627                 0.98
+automobile          438                 1.01
+      ship          412                 0.96
+{'top10pct_classes_share': np.float64(28.677335843727935), 'n_classes': 10, 'into_overpredicted_pct': np.float64(0.0), 'overpredicted_classes': 0}
+
+-- prototype cosine true vs wrong class {'random_pair': 0.965, 'broken': 0.986, 'broken_nn_rank_med': 3.0, 'fixed': 0.983, 'fixed_nn_rank_med': 2.0}
+
+#################### CIFAR100C  (150,000 images, 100 classes)
+broken 6,800 of 150,000 (4.5%) | fixed 20,300 of 150,000 (13.5%)
+
+-- domains
+           domain     n  zs_right  broken  fixed  break_rate_%  fixed_per_broken
+       glass_blur 10000      2016     390   1269        19.345             3.254
+   gaussian_noise 10000      2283     433   1187        18.966             2.741
+       shot_noise 10000      2442     435   1191        17.813             2.738
+elastic_transform 10000      2921     512   1308        17.528             2.555
+         pixelate 10000      2629     440   1839        16.736             4.180
+ jpeg_compression 10000      3357     555   1153        16.533             2.077
+            frost 10000      5048     580    972        11.490             1.676
+     defocus_blur 10000      4356     486   1390        11.157             2.860
+      motion_blur 10000      4360     486   1364        11.147             2.807
+              fog 10000      4177     448   1555        10.725             3.471
+    impulse_noise 10000      2958     313   1649        10.581             5.268
+             snow 10000      4891     515   1154        10.530             2.241
+        zoom_blur 10000      4864     486   1196         9.992             2.461
+         contrast 10000      3527     342   1908         9.697             5.579
+       brightness 10000      5815     379   1165         6.518             3.074
+
+-- confidence
+ group     n  zs_conf_med  zs_margin_med  zs_conf_lt_0p5_pct  ramen_conf_med  ramen_class_was_zs_top2_pct  ramen_class_was_zs_top5_pct
+broken  6800        0.179          0.051              94.824           0.360                       41.809                       72.544
+ fixed 20300        0.142          0.035              96.512           0.525                       34.562                       64.074
+stable 48844        0.564          0.436              43.762           0.956                      100.000                      100.000
+
+-- sources
+      class  broken  fixed  zs_right  break_rate_%
+   keyboard     340     33       932        36.481
+       worm     275    105      1020        26.961
+willow_tree     210     99       673        31.204
+      woman     207    117       865        23.931
+       girl     190    144       800        23.750
+      plain     174    119      1011        17.211
+        man     164    114       851        19.271
+      skunk     152    312       652        23.313
+
+-- pairs
+          true -> ramen  broken  fixed (zs said that, ramen fixed)
+          worm -> snake     154                                 20
+           girl -> baby      77                                 14
+          woman -> girl      72                                 72
+willow_tree -> oak_tree      65                                 22
+  lawn_mower -> tractor      56                                  5
+             man -> boy      56                                  9
+  oak_tree -> pine_tree      55                                 44
+ keyboard -> television      54                                  0
+          rose -> poppy      51                                 15
+       whale -> dolphin      46                                 41
+
+-- destinations
+     class  broken_into  ramen_overpredict_x
+   tractor          202                 1.70
+     snake          181                 1.00
+  mountain          179                 1.78
+  oak_tree          168                 2.05
+ pine_tree          162                 1.63
+      baby          143                 0.97
+lawn_mower          138                 1.48
+    beaver          134                 1.66
+{'top10pct_classes_share': np.float64(22.764705882352942), 'n_classes': 100, 'into_overpredicted_pct': np.float64(22.397058823529413), 'overpredicted_classes': 12}
+
+-- prototype cosine true vs wrong class {'random_pair': 0.969, 'broken': 0.986, 'broken_nn_rank_med': 6.0, 'fixed': 0.984, 'fixed_nn_rank_med': 14.0}
+
+#################### ImageNetC5K  (75,000 images, 1000 classes)
+broken 2,864 of 75,000 (3.8%) | fixed 7,205 of 75,000 (9.6%)
+
+-- domains
+           domain    n  zs_right  broken  fixed  break_rate_%  fixed_per_broken
+       shot_noise 5000       844     215    530        25.474             2.465
+   gaussian_noise 5000       750     180    542        24.000             3.011
+    impulse_noise 5000       768     171    585        22.266             3.421
+     defocus_blur 5000      1284     253    395        19.704             1.561
+      motion_blur 5000      1341     255    558        19.016             2.188
+       glass_blur 5000       845     153    518        18.107             3.386
+        zoom_blur 5000      1229     195    454        15.867             2.328
+         contrast 5000       954     138    674        14.465             4.884
+            frost 5000      1651     214    312        12.962             1.458
+elastic_transform 5000       734      93    543        12.670             5.839
+ jpeg_compression 5000      1765     219    516        12.408             2.356
+             snow 5000      1700     207    377        12.176             1.821
+         pixelate 5000      1780     176    514         9.888             2.920
+              fog 5000      1959     183    431         9.342             2.355
+       brightness 5000      2864     212    256         7.402             1.208
+
+-- confidence
+ group     n  zs_conf_med  zs_margin_med  zs_conf_lt_0p5_pct  ramen_conf_med  ramen_class_was_zs_top2_pct  ramen_class_was_zs_top5_pct
+broken  2864        0.245          0.074              88.897           0.349                       45.391                       73.464
+ fixed  7205        0.170          0.045              93.851           0.430                       36.905                       64.955
+stable 17604        0.603          0.469              39.463           0.821                      100.000                      100.000
+
+-- sources
+                    class  broken  fixed  zs_right  break_rate_%
+gossamer-winged butterfly      22      8        32        68.750
+                orangutan      19     18       101        18.812
+                   toucan      16     15        76        21.053
+      German Shepherd Dog      16      1        25        64.000
+               comic book      16     10        97        16.495
+             handkerchief      16      2        27        59.259
+               polar bear      14     14        69        20.290
+                overskirt      14      3        30        46.667
+
+-- pairs
+                                 true -> ramen  broken  fixed (zs said that, ramen fixed)
+gossamer-winged butterfly -> ringlet butterfly      13                                  0
+                             overskirt -> gown      10                                  1
+             toy terrier -> Miniature Pinscher      10                                  0
+                                dingo -> dhole      10                                  1
+                            toucan -> hornbill       8                                  4
+                    stopwatch -> digital watch       7                                  1
+        Welsh Springer Spaniel -> Brittany dog       6                                 10
+                             jaguar -> leopard       6                                  5
+      German Shepherd Dog -> Australian Kelpie       6                                  0
+               hartebeest -> impala (antelope)       6                                  0
+
+-- destinations
+                   class  broken_into  ramen_overpredict_x
+                 jacamar           19                 2.60
+  Dandie Dinmont Terrier           16                 3.60
+          English Setter           15                 1.20
+               rock crab           14                 3.22
+       ringlet butterfly           14                 1.20
+       Australian Kelpie           14                 1.55
+                    gown           14                 2.03
+Chesapeake Bay Retriever           14                 1.48
+{'top10pct_classes_share': np.float64(32.960893854748605), 'n_classes': 1000, 'into_overpredicted_pct': np.float64(40.502793296089386), 'overpredicted_classes': 234}
+
+-- prototype cosine true vs wrong class {'random_pair': 0.91, 'broken': 0.964, 'broken_nn_rank_med': 19.0, 'fixed': 0.954, 'fixed_nn_rank_med': 49.0}
+
+#################### DomainNet  (596,006 images, 345 classes)
+broken 10,298 of 596,006 (1.7%) | fixed 20,419 of 596,006 (3.4%)
+
+-- domains
+   domain      n  zs_right  broken  fixed  break_rate_%  fixed_per_broken
+quickdraw 172500     22992    3256  10520        14.161             3.231
+infograph  53201     23354     871   1448         3.730             1.662
+   sketch  70386     42265    1490   2133         3.525             1.432
+  clipart  48833     33328    1037   1565         3.111             1.509
+ painting  75759     48924    1346   2193         2.751             1.629
+     real 175327    143982    2298   2560         1.596             1.114
+
+-- confidence
+ group      n  zs_conf_med  zs_margin_med  zs_conf_lt_0p5_pct  ramen_conf_med  ramen_class_was_zs_top2_pct  ramen_class_was_zs_top5_pct
+broken  10298        0.292          0.074              84.832           0.393                       65.459                       89.639
+ fixed  20419        0.255          0.068              89.730           0.443                       56.844                       83.153
+stable 304547        0.906          0.870              13.560           0.978                      100.000                      100.000
+
+-- sources
+     class  broken  fixed  zs_right  break_rate_%
+  squiggle     273     20       938        29.104
+coffee_cup     134     27      1008        13.294
+       cat     123     27      1416         8.686
+    flower     122     65      1396         8.739
+  envelope     121     41      1382         8.755
+ boomerang     112     71       636        17.610
+     house     104     57       961        10.822
+    circle      99     76       941        10.521
+
+-- pairs
+        true -> ramen  broken  fixed (zs said that, ramen fixed)
+ coffee_cup -> teapot      70                                  5
+      violin -> cello      57                                 18
+    coffee_cup -> mug      52                                  9
+cake -> birthday_cake      51                                  6
+        house -> barn      46                                  3
+      pants -> shorts      36                                  5
+       finger -> hand      35                                  7
+       pear -> teapot      34                                  0
+     truck -> tractor      34                                  2
+  trumpet -> trombone      33                                 14
+
+-- destinations
+       class  broken_into  ramen_overpredict_x
+      teapot          264                 3.14
+       whale          124                 1.39
+      helmet          112                 2.87
+      pillow          110                 4.38
+      shovel           99                 1.78
+     tractor           99                 1.64
+  rhinoceros           95                 1.72
+sleeping_bag           93                 1.57
+{'top10pct_classes_share': np.float64(27.3354049329967), 'n_classes': 345, 'into_overpredicted_pct': np.float64(24.791221596426492), 'overpredicted_classes': 39}
+
+-- prototype cosine true vs wrong class {'random_pair': 0.864, 'broken': 0.922, 'broken_nn_rank_med': 17.0, 'fixed': 0.917, 'fixed_nn_rank_med': 17.0}

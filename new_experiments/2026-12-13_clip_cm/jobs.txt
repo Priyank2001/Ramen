@@ -1,0 +1,7 @@
+DomainNet 0
+CIFAR100C 0
+ImageNetVariants 0
+ImageNetC5K 0
+EuroSAT 0
+ImageNetV2 0
+Aircraft 0

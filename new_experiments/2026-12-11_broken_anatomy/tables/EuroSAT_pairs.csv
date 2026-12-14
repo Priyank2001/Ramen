@@ -1,0 +1,11 @@
+true -> ramen,broken,"fixed (zs said that, ramen fixed)"
+Permanent Crop Land -> Annual Crop Land,156,150
+River -> Highway or Road,137,128
+Pasture Land -> Permanent Crop Land,134,11
+Pasture Land -> Annual Crop Land,101,55
+Herbaceous Vegetation Land -> Forest,77,0
+Pasture Land -> Highway or Road,58,31
+Forest -> Highway or Road,54,900
+Herbaceous Vegetation Land -> Pasture Land,42,1
+Sea or Lake -> River,30,3
+Annual Crop Land -> Permanent Crop Land,29,38

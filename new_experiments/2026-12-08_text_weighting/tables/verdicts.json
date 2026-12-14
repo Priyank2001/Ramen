@@ -1,0 +1,88 @@
+{
+ "G1_sem_soft": {
+  "ImageNetC5K": {
+   "tau_star": 10.0,
+   "variant": "sem_soft_tau10",
+   "ref_median_n_eff": 485.0201110839844,
+   "variant_median_n_eff": 661.0722045898438,
+   "ref_M_true_wrong": 0.006918016821146011,
+   "variant_M_true_wrong": 0.0031721284613013268,
+   "ratio_wrong": 0.4585314756109316,
+   "rel_drop_right": 0.4407639953314403,
+   "pass": false,
+   "interp_at_ref_n_eff": {
+    "M_true_wrong": 0.005727454641614654,
+    "M_true_right": 0.08616167673080344
+   }
+  },
+  "ImageNetVariants": {
+   "tau_star": 10.0,
+   "variant": "sem_soft_tau10",
+   "ref_median_n_eff": 197.60385131835938,
+   "variant_median_n_eff": 571.5669555664062,
+   "ref_M_true_wrong": 0.01688934862613678,
+   "variant_M_true_wrong": 0.00550744216889143,
+   "ratio_wrong": 0.3260896728941042,
+   "rel_drop_right": 0.6148958658999188,
+   "pass": false
+  },
+  "DomainNet": {
+   "tau_star": 10.0,
+   "variant": "sem_soft_tau10",
+   "ref_median_n_eff": 143.30438232421875,
+   "variant_median_n_eff": 294.068115234375,
+   "ref_M_true_wrong": 0.013026343658566475,
+   "variant_M_true_wrong": 0.0045856330543756485,
+   "ratio_wrong": 0.35202764294952504,
+   "rel_drop_right": 0.775074315405186,
+   "pass": false
+  },
+  "pass_all": false
+ },
+ "G1b_zs_prob_x_sem_soft": {
+  "ImageNetC5K": {
+   "tau_star": 1.0,
+   "variant": "zs_prob_T3_x_sem_soft_tau1",
+   "ref_median_n_eff": 485.0201110839844,
+   "variant_median_n_eff": 435.05694580078125,
+   "ref_M_true_wrong": 0.006918016821146011,
+   "variant_M_true_wrong": 0.00782536156475544,
+   "ratio_wrong": 1.1311567703674825,
+   "rel_drop_right": -0.30793335526375953,
+   "pass": false,
+   "interp_at_ref_n_eff": {
+    "M_true_wrong": NaN,
+    "M_true_right": NaN
+   }
+  },
+  "ImageNetVariants": {
+   "tau_star": 1.0,
+   "variant": "zs_prob_T3_x_sem_soft_tau1",
+   "ref_median_n_eff": 197.60385131835938,
+   "variant_median_n_eff": 150.15403747558594,
+   "ref_M_true_wrong": 0.01688934862613678,
+   "variant_M_true_wrong": 0.019380543380975723,
+   "ratio_wrong": 1.147500937424179,
+   "rel_drop_right": -0.29727834819818133,
+   "pass": false
+  },
+  "DomainNet": {
+   "tau_star": 1.0,
+   "variant": "zs_prob_T3_x_sem_soft_tau1",
+   "ref_median_n_eff": 143.30438232421875,
+   "variant_median_n_eff": 127.51458740234375,
+   "ref_M_true_wrong": 0.013026343658566475,
+   "variant_M_true_wrong": 0.013787164352834225,
+   "ratio_wrong": 1.0584063121785838,
+   "rel_drop_right": -0.18841720865189737,
+   "pass": false
+  },
+  "pass_all": false
+ },
+ "G3": {
+  "pooled_delta": -0.057281325341731026,
+  "domains_ge_delta": 0,
+  "n_domains": 15,
+  "pass": false
+ }
+}

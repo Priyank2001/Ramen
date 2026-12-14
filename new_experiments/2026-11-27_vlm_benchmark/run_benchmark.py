@@ -3,6 +3,7 @@ Runner for the VLM-TTA benchmark (conda env RAMEN; see README.md).
 
     python run_benchmark.py --check-data                       # no GPU: test-set sizes, labels, class names, image decoding
     CUDA_VISIBLE_DEVICES=0 python run_benchmark.py --smoke     # 200 images per dataset: runs end to end, bs 1 vs 100, timing
+    CUDA_VISIBLE_DEVICES=0 python run_benchmark.py --check-active  # RamenActive 'all' == Ramen on 200-image subsets
     CUDA_VISIBLE_DEVICES=0 python run_benchmark.py DTD 0 Ramen --bs 1     # dataset, seed, run (NoAdapt | Ramen | active_prob_T3)
 
 Long runs: setsid nohup ... > logs/<name>.log 2>&1 < /dev/null &
@@ -25,7 +26,9 @@ from benchmark_specs import BENCHMARK  # noqa: E402
 RUNS = {'NoAdapt': ('NoAdapt', None),
         'Ramen': ('Ramen', None),
         # zero-shot-weighted active set, T = 3 (confirmed on ImageNet-C, DomainNet, ImageNet-R/A/Sketch at batch 100)
-        'active_prob_T3': ('RamenActive', {'active_set': 'prob', 'temperature': 3.0, 'log_queue': False})}
+        'active_prob_T3': ('RamenActive', {'active_set': 'prob', 'temperature': 3.0, 'log_queue': False}),
+        # selector 'all' must reproduce Ramen exactly (check_active_equivalence); not a result
+        'active_all': ('RamenActive', {'active_set': 'all', 'log_queue': False})}
 
 
 def check_data(n_decode=20):
@@ -67,6 +70,41 @@ def check_no_drift(name='DTD', n=10):
     assert changed == 0
     del method
     torch.cuda.empty_cache()
+
+
+def check_active_equivalence(n=200, datasets=('DTD', 'EuroSAT', 'ImageNet')):
+    """
+    RamenActive with selector 'all' must give 100.00% the same predictions as Ramen, at batch 1 and batch 100, on an
+    n-image subset of one dataset per cache-settings regime: DTD (topk 5, beta 5), EuroSAT (topk 50, beta 5),
+    ImageNet (topk 1, beta 0). Runs are cached under check_* names and deleted afterwards.
+    """
+    rows = []
+    for name in datasets:
+        for bs in (1, 100):
+            exp = make_benchmark(name, seed=0, n_per_domain=n, batch_size=bs)
+            out = {}
+            for run in ('Ramen', 'active_all', 'active_prob_T3'):
+                algo, cfg = RUNS[run]
+                start = time.time()
+                df = exp.run(algo, name=f'check_{run}', cfg=cfg, use_cache=False)
+                out[run] = (df.sort_values('sample_idx').pred.values, df.correct.mean() * 100, time.time() - start)
+                for suffix in ('', '_stats'):
+                    path = exp._cache_path(f'check_{run}').replace('.pkl', f'{suffix}.pkl')
+                    if os.path.exists(path):
+                        os.remove(path)
+            same = int((out['Ramen'][0] == out['active_all'][0]).sum())
+            rows.append({'dataset': name, 'bs': bs, 'images': len(out['Ramen'][0]),
+                         'all == Ramen': f'{same}/{len(out["Ramen"][0])}',
+                         'Ramen acc': round(out['Ramen'][1], 2), 'all acc': round(out['active_all'][1], 2),
+                         'T3 acc': round(out['active_prob_T3'][1], 2),
+                         'Ramen s/img': round(out['Ramen'][2] / n, 3), 'T3 s/img': round(out['active_prob_T3'][2] / n, 3),
+                         'OK': same == len(out['Ramen'][0])})
+            print(pd.DataFrame([rows[-1]]).to_string(index=False), flush=True)
+    table = pd.DataFrame(rows)
+    print('\nACTIVE EQUIVALENCE SUMMARY')
+    print(table.to_string(index=False))
+    if not table.OK.all():
+        sys.exit('FAILED: active_all differs from Ramen')
 
 
 def smoke(n=200, datasets=None):
@@ -111,6 +149,7 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--check-data', action='store_true')
     p.add_argument('--smoke', action='store_true')
+    p.add_argument('--check-active', action='store_true', help='RamenActive all == Ramen on subsets, bs 1 and 100')
     p.add_argument('--n', type=int, default=200, help='smoke: images per dataset')
     p.add_argument('--datasets', nargs='*', help='smoke: subset of datasets')
     p.add_argument('dataset', nargs='?', choices=list(BENCHMARK))
@@ -120,6 +159,8 @@ if __name__ == '__main__':
     a = p.parse_args()
     if a.check_data:
         check_data()
+    elif a.check_active:
+        check_active_equivalence(a.n)
     elif a.smoke:
         check_no_drift()
         smoke(a.n, a.datasets)

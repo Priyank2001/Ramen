@@ -20,7 +20,7 @@ sys.path.insert(0, HERE)
 from ramen_analysis import DomainNetExperiment  # noqa: E402
 from fine_grained_loaders import Aircraft, Flowers102  # noqa: E402
 
-DATA_ROOT = '/data/priyank1/data'
+DATA_ROOT = '/home/liyana/priyank/data'
 LOCAL_CFG_DIR = os.path.join(HERE, 'cfg')
 
 

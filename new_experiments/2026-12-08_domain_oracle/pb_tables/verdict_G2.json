@@ -1,0 +1,10 @@
+{
+ "q": 0.31267502179244855,
+ "q_source": "dom_weight full run",
+ "best_score": "js_generic20_t0.05",
+ "best_precision_at_q": 0.5785759091377258,
+ "image_dist_precision_at_q": 0.5195435881614685,
+ "base_rate": 0.3168659508228302,
+ "pass": false,
+ "image_dist_alone_ge_0.5": true
+}

@@ -24,7 +24,7 @@ from ramen_analysis import DomainNetExperiment  # noqa: E402  (also puts src/ on
 from methods import get_method_class  # noqa: E402  (the repo's registry, src/methods)
 from benchmark_specs import BASE_NOADAPT, BASE_RAMEN, BENCHMARK, ramen_settings  # noqa: E402
 
-DATA_ROOT = '/data/priyank1/data'
+DATA_ROOT = '/home/liyana/priyank/data'
 
 
 class BenchmarkExperiment(DomainNetExperiment):

@@ -1,0 +1,8 @@
+{
+ "stream_s": 2563.65561950393,
+ "batches": 5961,
+ "images": 596006,
+ "peak_mem_gb": 10.248030662536621,
+ "gpu": "NVIDIA RTX A5000",
+ "host_cpu_count": 32
+}

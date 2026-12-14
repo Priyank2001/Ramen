@@ -8,7 +8,7 @@ Food101Experiment: the repo harness (new_experiments/ramen_analysis.py) on Food-
 Three things differ from the harness's other datasets, each in one place below:
   - the dataset class is this folder's Food101 (the repo's get_dataset_class does not know it)
   - configs come from this folder's cfg/Food101/, falling back to the repo's cfg/ (so NoAdapt uses cfg/default)
-  - data_root defaults to the HDD copy, /data/priyank1/data
+  - data_root defaults to the HDD copy, /home/liyana/priyank/data
 """
 import os
 import sys
@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(HERE))  # new_experiments/, for ramen_analysi
 from ramen_analysis import DomainNetExperiment  # noqa: E402
 from food101 import Food101  # noqa: E402
 
-DATA_ROOT = '/data/priyank1/data'
+DATA_ROOT = '/home/liyana/priyank/data'
 LOCAL_CFG_DIR = os.path.join(HERE, 'cfg')
 
 

@@ -1,0 +1,17 @@
+sweep DomainNet
+sweep CIFAR100C
+sweep Aircraft
+sweep ImageNetV2
+dino_cm DomainNet 0
+dino_cm DomainNet 1
+dino_cm DomainNet 2
+dino_cm DomainNet 3
+dino_cm DomainNet 4
+Ramen CIFAR100C 1,2,3,4
+Ramen ImageNetVariants 1,2,3,4
+Ramen Aircraft,ImageNetV2 1,2,3,4
+dino_cm CIFAR100C 0,1,2,3,4
+dino_cm ImageNetC5K 0,1,2,3,4
+dino_cm ImageNetVariants 0,1,2,3,4
+dino_cm EuroSAT 0,1,2,3,4
+dino_cm Aircraft,ImageNetV2 0,1,2,3,4

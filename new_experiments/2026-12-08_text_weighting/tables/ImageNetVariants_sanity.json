@@ -1,0 +1,7 @@
+{
+ "rows": 88389.0,
+ "classes": 1000.0,
+ "argmax == cached pred": 1.0,
+ "zero-shot correct": 44942.0,
+ "zero-shot acc %": 50.84569346864429
+}

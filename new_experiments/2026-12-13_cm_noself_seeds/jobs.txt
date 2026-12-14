@@ -1,0 +1,9 @@
+DomainNet 1
+DomainNet 2
+DomainNet 3
+DomainNet 4
+CIFAR100C 1,2,3,4
+ImageNetVariants 1,2,3,4
+ImageNetC5K 1,2,3,4
+EuroSAT 1,2,3,4
+ImageNetV2 1,2,3,4
