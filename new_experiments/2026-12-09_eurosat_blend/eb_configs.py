@@ -7,7 +7,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NEW_EXP = os.path.dirname(HERE)
-DATA_ROOT = '/home/liyana/priyank/data'
+DATA_ROOT = '/data/priyank1/data'
 RUN_NAME = 'blend_rec'              # RamenBlendRecorder; its pickle is a Ramen run of that seed
 
 DATASETS = {

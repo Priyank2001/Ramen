@@ -2,7 +2,7 @@
 # Smoke (must pass: ramen32 == repo Ramen, temporary+all == ramen32) -> full seed-0 runs, one process per GPU.
 #   setsid nohup bash queue.sh > logs/queue.log 2>&1 < /dev/null &
 cd "$(dirname "$0")"
-PY="env HOME=/home/liyana/priyank PYTHONPATH=/home/liyana/priyank/pylibs_ramen /home/liyana/anaconda3/envs/tta/bin/python"
+PY="env /home/priyank1/miniconda3/envs/RAMEN/bin/python"
 rm -rf smoke/*
 echo "[$(date +%T)] smoke"
 (CUDA_VISIBLE_DEVICES=0 $PY run_error_admission.py EuroSAT,CIFAR10C --smoke && CUDA_VISIBLE_DEVICES=0 $PY smoke_undo_check.py CIFAR10C) > logs/smoke_gpu0.log 2>&1 &

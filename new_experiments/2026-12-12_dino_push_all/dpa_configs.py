@@ -12,7 +12,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NEW_EXP = os.path.dirname(HERE)
-DATA_ROOT = '/home/liyana/priyank/data'
+DATA_ROOT = '/data/priyank1/data'
 RESULTS_DIR = os.path.join(HERE, 'results')
 SMOKE_DIR = os.path.join(HERE, 'smoke')
 TIMING_DIR = os.path.join(HERE, 'timing')

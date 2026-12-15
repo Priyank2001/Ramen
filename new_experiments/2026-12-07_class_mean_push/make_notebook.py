@@ -80,7 +80,7 @@ so we can ask whether *any* feature identifies the helpful entries (Section 5b).
 
 **Data.** {dataset}: {sp['desc']}, {sp['classes']} classes, model `{d['model']}`, config `cfg/{dataset}/Ramen.yaml`.
 **Seeds.** Seed {seed} screening run (seed sets shuffled mixed-stream order and `ctrl_perm` permutation RNG; NoAdapt is seed-independent). Seeds 1–4 only if a label-free arm clears the screen.
-**How the runs were produced.** `python run_class_mean.py {dataset} {seed}` -> `new_experiments/results/{dataset}_{d['model']}_mixed_nall_bs100_s{seed}_{run_name}{files}` (`new_experiments/results` -> `/home/liyana/priyank/results`).
+**How the runs were produced.** `python run_class_mean.py {dataset} {seed}` -> `new_experiments/results/{dataset}_{d['model']}_mixed_nall_bs100_s{seed}_{run_name}{files}` (`new_experiments/results` -> `/data/priyank1/Ramen/new_experiments/results`).
 **What counts as a result.** Domain-averaged accuracy gain over Ramen > noise floor (**{floor:.2f} pts**) and above `zs_prob` and `ctrl_perm`.
 **How to read this notebook.** 0b Math -> 1 Setup -> 2 Data -> 3 Sanity check -> 4 Results{' (4b fixed vs broken relative to Ramen, 4c per domain)' if v2 else ''} -> 5 Mechanism{' (5b per-entry log)' if v2 else ''} -> 6 Interpretation -> 7 Glossary.\n**Accuracy convention.** `acc` / `vs_ramen` (points) are domain-averaged; image counts (`correct`, `vs_ramen_img`, fixed / broken) are pooled over the stream, so the two can differ in sign."""),
 

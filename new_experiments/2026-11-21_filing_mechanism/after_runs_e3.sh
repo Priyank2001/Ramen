@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Waits for the 8 E3 result files (result files, not pgrep), then runs analysis_e3.py.
 cd "$(dirname "$0")"
-PY=/home/liyana/priyank/miniconda3/envs/RAMEN/bin/python
+PY=/home/priyank1/miniconda3/envs/RAMEN/bin/python
 R=../results
 files() { for v in hide_top3_wrong_true hide_rand3_wrong_true hide_top10_wrong_true hide_rand10_wrong_true; do
   echo $R/DomainNet_clip_vitbase32_mixed_nall_bs100_s0_$v.pkl $R/ImageNetC5K_clip_vitbase16_mixed_nall_bs100_s0_$v.pkl; done; }

@@ -2,7 +2,7 @@
 # Whole plan (README "Screen, then seeds"), one process per GPU. Launch detached:
 #   setsid nohup bash queue.sh > logs/queue.log 2>&1 < /dev/null &
 cd "$(dirname "$0")"
-PY="env HOME=/home/liyana/priyank PYTHONPATH=/home/liyana/priyank/pylibs_ramen /home/liyana/anaconda3/envs/tta/bin/python"
+PY="env /home/priyank1/miniconda3/envs/RAMEN/bin/python"
 # seed 0: T3 on GPU 0, dk_t3 on GPU 1
 CUDA_VISIBLE_DEVICES=0 $PY run_stack.py DomainNet 0 --names=T3 > logs/s0_gpu0.log 2>&1 &
 CUDA_VISIBLE_DEVICES=1 $PY run_stack.py DomainNet 0 --names=dk_t3 > logs/s0_gpu1.log 2>&1 &

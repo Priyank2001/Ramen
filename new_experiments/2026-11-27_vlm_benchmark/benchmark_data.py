@@ -2,7 +2,7 @@
 Test sets of the standard VLM test-time-adaptation benchmark (TPT / TDA / DPE / PTA / DLAE), as harness datasets.
 
     from benchmark_data import CoOpSplit, ImageNetVal
-    data = CoOpSplit('dtd', 'images', 'split_zhou_DescribableTextures.json', 'dtd')(root='/home/liyana/priyank/data')
+    data = CoOpSplit('dtd', 'images', 'split_zhou_DescribableTextures.json', 'dtd')(root='/data/priyank1/data')
     data.datasets[0].samples[:2], data.classes[:3]      # [(path, label)], class names in label order
 
 Every loader returns a `SingleDomain`: the interface the harness reads (environments, datasets, classes,
@@ -10,7 +10,7 @@ num_classes, indexing). Test sets and class names follow CoOp (github.com/Kaiyan
 - 10 cross-domain datasets: the `test` list of CoOp's split_zhou_*.json (Aircraft: the official test split, as in CoOp).
 - ImageNet val / V2 / Sketch: 1,000 classes; ImageNet-A / -R: their own 200 classes (a 200-way head, as in the
   literature), labels 0..199 in sorted-wnid order. Class names: CLIP's curated ImageNet names (ImageNet-C classnames.txt).
-Data provenance: /home/liyana/priyank/data/VLM_BENCH_README.md.
+Data provenance: /data/priyank1/data/VLM_BENCH_README.md.
 """
 import csv
 import json

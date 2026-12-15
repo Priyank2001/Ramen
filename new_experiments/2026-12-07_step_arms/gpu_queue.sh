@@ -4,8 +4,8 @@
 #   setsid nohup bash gpu_queue.sh > logs/gpu_queue.log 2>&1 < /dev/null &
 # Each job is "<need_MiB>|<workdir>|<command>"; the command gets CUDA_VISIBLE_DEVICES set.
 PY=~/miniconda3/envs/RAMEN/bin/python
-SA=/home/liyana/priyank/Projects/Ramen/new_experiments/2026-12-07_step_arms
-DK=/home/liyana/priyank/Projects/Ramen/new_experiments/2026-11-26_dino_keys
+SA=/home/priyank1/Projects/Ramen/new_experiments/2026-12-07_step_arms
+DK=/home/priyank1/Projects/Ramen/new_experiments/2026-11-26_dino_keys
 
 JOBS=(
   "15000|$SA|$PY run_step_sweep.py ImageNetC5K 0 --smoke smoke --capacity 10 > logs/smoke_ImageNetC5K.log 2>&1 && $PY run_step_sweep.py ImageNetC5K 0 > logs/ImageNetC5K_s0.log 2>&1"

@@ -3,7 +3,7 @@
 # recent_B fix in SweepWithSpeed._bench_step), then the summary.
 cd "$(dirname "$0")"
 until [ -e logs/all.done ]; do sleep 60; done
-PY="env HOME=/home/liyana/priyank PYTHONPATH=/home/liyana/priyank/pylibs_ramen CUDA_VISIBLE_DEVICES=0 /home/liyana/anaconda3/envs/tta/bin/python"
+PY="env CUDA_VISIBLE_DEVICES=0 /home/priyank1/miniconda3/envs/RAMEN/bin/python"
 mv logs/sweep_Aircraft.log logs/sweep_Aircraft_crashed_partial_batch.log
 $PY run_all.py sweep Aircraft > logs/sweep_Aircraft.log 2>&1; RC=$?
 echo "$(date '+%F %T') sweep Aircraft rerun (exit $RC)"

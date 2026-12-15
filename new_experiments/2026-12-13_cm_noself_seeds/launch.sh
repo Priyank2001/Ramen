@@ -3,7 +3,7 @@
 # start one worker per GPU on jobs.txt (cm_noself seeds 1-4).
 # Usage: setsid nohup bash launch.sh > logs/launch.log 2>&1 < /dev/null &
 cd "$(dirname "$0")"
-PY="env HOME=/home/liyana/priyank PYTHONPATH=/home/liyana/priyank/pylibs_ramen /home/liyana/anaconda3/envs/tta/bin/python"
+PY="env /home/priyank1/miniconda3/envs/RAMEN/bin/python"
 echo "$(date '+%F %T') smoke"
 CUDA_VISIBLE_DEVICES=1 $PY run_ns.py smoke > logs/smoke.log 2>&1 || { echo "smoke failed: not launching"; exit 1; }
 echo "$(date '+%F %T') gate"

@@ -30,7 +30,7 @@ sys.path.insert(0, HERE)
 from gs_moments import BlockActivationRecorder, CausalActivationBuffer, get_or_compute_clean_moments  # noqa: E402
 from gs_views import ConfidentMultiCropTarget  # noqa: E402
 
-DATA_ROOT = '/home/liyana/priyank/data'
+DATA_ROOT = '/data/priyank1/data'
 CLEAN_CACHE_DIR = os.path.join(HERE, 'clean_moments')
 OUT_DIR = os.path.join(HERE, 'screen')
 SMOKE_DIR = os.path.join(HERE, 'smoke')

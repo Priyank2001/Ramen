@@ -4,7 +4,7 @@ Runs of the DomainNet held-out test (README "Pre-registered").
     from dk_configs import RUNS, FROZEN_Q
     algo, cfg = RUNS['dist_keep']
 """
-DATA_ROOT = '/home/liyana/priyank/data'
+DATA_ROOT = '/data/priyank1/data'
 DATASETS = {'DomainNet': dict(model='clip_vitbase32', num_workers=16),
             'ImageNetC5K': dict(model='clip_vitbase16', num_workers=16)}   # ImageNetC5K: check_k1.py only
 

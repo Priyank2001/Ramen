@@ -4,7 +4,7 @@
 gpu=$1; shift
 until [ "$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -i $gpu)" -lt 3000 ]; do sleep 60; done
 echo "[$(date +%H:%M:%S)] GPU $gpu free, starting"
-export HOME=/home/liyana/priyank PYTHONPATH=/home/liyana/priyank/pylibs_ramen CUDA_VISIBLE_DEVICES=$gpu
+export CUDA_VISIBLE_DEVICES=$gpu
 for cmd in "$@"; do
   echo "[$(date +%H:%M:%S)] $cmd"
   eval "$cmd"

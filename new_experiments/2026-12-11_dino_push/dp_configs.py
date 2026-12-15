@@ -6,8 +6,8 @@ Usage:
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA_ROOT = '/home/liyana/priyank/data'
-DINO_HUB_DIR = '/home/liyana/priyank/.cache/torch/hub/facebookresearch_dinov2_main'
+DATA_ROOT = '/data/priyank1/data'
+DINO_HUB_DIR = '/home/priyank1/.cache/torch/hub/facebookresearch_dinov2_main'
 RESULTS_DIR = os.path.join(HERE, 'results')
 SMOKE_DIR = os.path.join(HERE, 'smoke')
 

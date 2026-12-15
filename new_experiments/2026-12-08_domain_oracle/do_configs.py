@@ -4,7 +4,7 @@ Runs of the true-domain oracle (see README for the pre-registered tests D1 / D2)
     from do_configs import RUNS, FLOOR
     algo, cfg = RUNS['dom_retrieve']      # cfg still needs 'domain_order' (added by do_experiment)
 """
-DATA_ROOT = '/home/liyana/priyank/data'
+DATA_ROOT = '/data/priyank1/data'
 DATASETS = {'ImageNetC5K': dict(model='clip_vitbase16', num_workers=16)}
 FLOOR = {'ImageNetC5K': 0.54}
 

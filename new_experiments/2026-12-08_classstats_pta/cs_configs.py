@@ -13,7 +13,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NEW_EXP = os.path.dirname(HERE)
-DATA_ROOT = '/home/liyana/priyank/data'
+DATA_ROOT = '/data/priyank1/data'
 RUN_NAME = 'cs_pta_sweep'          # cache name of the single-pass sweep (prefixed with the topic, no collisions)
 
 DATASETS = {

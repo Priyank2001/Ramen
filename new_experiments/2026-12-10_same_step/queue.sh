@@ -2,7 +2,7 @@
 # Waits for the dist_keep_t3 DomainNet seeds to free both GPUs, then: smoke (must pass) -> full runs, one process per GPU.
 #   setsid nohup bash queue.sh > logs/queue.log 2>&1 < /dev/null &
 cd "$(dirname "$0")"
-PY="env HOME=/home/liyana/priyank PYTHONPATH=/home/liyana/priyank/pylibs_ramen /home/liyana/anaconda3/envs/tta/bin/python"
+PY="env /home/priyank1/miniconda3/envs/RAMEN/bin/python"
 STACK=../2026-12-09_dist_keep_t3_domainnet/logs
 echo "[$(date +%T)] waiting for the stack seeds to finish"
 until grep -q '^done' $STACK/seeds_gpu0.log && grep -q '^done' $STACK/seeds_gpu1.log; do

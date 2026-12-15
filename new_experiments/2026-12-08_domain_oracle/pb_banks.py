@@ -17,7 +17,7 @@ import torch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, 'pb_tables')
-CLIP_ROOT = '/home/liyana/priyank/.cache/clip'
+CLIP_ROOT = '/home/priyank1/.cache/clip'
 CLIP_NAME = {'clip_vitbase16': 'ViT-B/16', 'clip_vitbase32': 'ViT-B/32'}
 
 PASTE5 = ['a blurry photo', 'a sketch', 'a snowy image', 'a painting', 'a low-contrast photo']

@@ -4,7 +4,7 @@
 # Usage: setsid nohup bash after_timing.sh > logs/after_timing.log 2>&1 < /dev/null &
 cd "$(dirname "$0")"
 until [ -e ../2026-12-12_dino_push_all/logs/all.done ]; do sleep 60; done
-PY="env HOME=/home/liyana/priyank PYTHONPATH=/home/liyana/priyank/pylibs_ramen /home/liyana/anaconda3/envs/tta/bin/python"
+PY="env /home/priyank1/miniconda3/envs/RAMEN/bin/python"
 echo "$(date '+%F %T') smoke start"
 CUDA_VISIBLE_DEVICES=1 $PY run_mech.py smoke ImageNetC5K,EuroSAT,CIFAR100C > logs/smoke.log 2>&1
 RC=$?

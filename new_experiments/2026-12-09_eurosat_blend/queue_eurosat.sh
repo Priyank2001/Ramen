@@ -2,7 +2,7 @@
 # Runs after the ImageNet-C seed jobs (2026-12-08_domain_oracle/run_seeds.py) free the GPUs: each GPU waits for its
 # seed chain's 'done'. GPU 0: smoke, then (sanity OK) EuroSAT seeds 0-2; GPU 1: waits for the smoke too, then seeds 3-4.
 cd "$(dirname "$0")"
-PY="env HOME=/home/liyana/priyank PYTHONPATH=/home/liyana/priyank/pylibs_ramen /home/liyana/anaconda3/envs/tta/bin/python"
+PY="env /home/priyank1/miniconda3/envs/RAMEN/bin/python"
 wait_done() { until grep -q '^done' "$1" 2>/dev/null; do sleep 60; done; }
 gpu=$1
 if [ "$gpu" = 0 ]; then
